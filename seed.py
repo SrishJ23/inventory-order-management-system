@@ -21,7 +21,7 @@ def post(path, data):
     return None
 
 
-print("\n── Products ──────────────────────────────────────")
+print("\n-- Products --------------------------------------")
 
 products_data = [
     {"name": "MacBook Pro 14\"",   "sku": "MBP-14-M3",  "description": "Apple M3 chip, 16GB RAM, 512GB SSD",    "price": 1999.00, "quantity": 25},
@@ -39,10 +39,10 @@ for p in products_data:
     result = post("/products/", p)
     if result:
         product_ids[p["sku"]] = result["id"]
-        print(f"  ✓ {p['name']} — ${p['price']} (qty: {p['quantity']})")
+        print(f"  [+] {p['name']} - ${p['price']} (qty: {p['quantity']})")
 
 
-print("\n── Customers ─────────────────────────────────────")
+print("\n-- Customers -------------------------------------")
 
 customers_data = [
     {"full_name": "Arjun Sharma",    "email": "arjun.sharma@gmail.com",    "phone": "+91 98201 34567"},
@@ -57,10 +57,10 @@ for c in customers_data:
     result = post("/customers/", c)
     if result:
         customer_ids[c["email"]] = result["id"]
-        print(f"  ✓ {c['full_name']} — {c['email']}")
+        print(f"  [+] {c['full_name']} - {c['email']}")
 
 
-print("\n── Orders ────────────────────────────────────────")
+print("\n-- Orders ----------------------------------------")
 
 # need all IDs present to place orders
 if len(customer_ids) >= 3 and len(product_ids) >= 4:
@@ -113,8 +113,8 @@ if len(customer_ids) >= 3 and len(product_ids) >= 4:
     for i, order in enumerate(orders_data, 1):
         result = post("/orders/", order)
         if result:
-            print(f"  ✓ Order #{result['id']} — {len(result['items'])} items — ${float(result['total_amount']):.2f}")
+            print(f"  [+] Order #{result['id']} - {len(result['items'])} items - ${float(result['total_amount']):.2f}")
 else:
     print("  skipping orders — some products/customers were already in DB, run again if needed")
 
-print("\n✅ Done! Refresh your dashboard at http://localhost\n")
+print("\n[Done] Refresh your dashboard at the live frontend URL\n")
