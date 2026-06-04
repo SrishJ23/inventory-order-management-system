@@ -3,9 +3,10 @@ Seed script — adds sample products, customers and orders.
 Run with: python seed.py
 """
 
+import os
 import requests
 
-BASE = "http://localhost:8000"
+BASE = os.getenv("API_URL", "http://localhost:8000")
 
 
 def post(path, data):
