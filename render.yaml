@@ -20,4 +20,3 @@ databases:
   - name: ims-postgres
     plan: free
     databaseName: inventory_db
-    user: postgres
